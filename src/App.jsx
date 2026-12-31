@@ -2,6 +2,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Github, Linkedin, Mail, Volume2, VolumeX, Shield, Zap, Orbit, Code2, X, ExternalLink, ChevronRight, Sparkles, Cpu, Trophy, GraduationCap, BriefcaseBusiness, Radio, Terminal, RotateCcw } from 'lucide-react';
 
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 const links = { github:'https://github.com/Xharma-Anurag', linkedin:'https://www.linkedin.com/in/anurag-sharma-284715296/', unstop:'https://unstop.com/u/bestton4142', email:'axharma007@gmail.com' };
 const projects = [
  {title:'OfficeTrack', type:'FULL-STACK SYSTEM', desc:'Employee attendance, check-ins, records and role-based workflows for employees, managers and HR administrators.', stack:['React','Node.js','Express','PostgreSQL','Prisma','JWT','Docker'], github:'https://github.com/Xharma-Anurag/officetrack', live:'https://officetrack-gules.vercel.app/', symbol:'01'},
@@ -132,4 +134,5 @@ function App(){
  </div>
 }
 export default App;
+
 
