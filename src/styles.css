@@ -356,3 +356,34 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
  .mask-toggle{font-size:8px!important;min-height:40px!important;padding:10px 12px!important}
 }
 @media(prefers-reduced-motion:reduce){.mask-toggle.mask-reveal-ready{animation:none}}
+
+/* Final safeguards: identity modal and soundtrack controls */
+.identity-warning-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  overflow-y:auto;
+  isolation:isolate;
+  pointer-events:auto;
+}
+.identity-warning-card{
+  position:relative;
+  z-index:1;
+  width:min(540px,100%);
+  max-height:calc(100dvh - 44px);
+  overflow-y:auto;
+  pointer-events:auto;
+}
+.warning-actions button{
+  position:relative;
+  z-index:2;
+  pointer-events:auto;
+  touch-action:manipulation;
+}
+.sound-toggle,.intro-sound{
+  pointer-events:auto;
+  touch-action:manipulation;
+}
