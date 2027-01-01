@@ -93,8 +93,81 @@ function App(){
     console.warn('Audio playback failed:',error);
   }
 };
- useEffect(()=>{const audio=musicRef.current;if(!audio)return;audio.loop=true;audio.volume=.58;audio.muted=false;let alive=true;const start=async()=>{try{await audio.play();if(alive)setSoundOn(true)}catch{try{audio.muted=true;await audio.play()}catch{}if(alive)setSoundOn(false)}};start();const unlock=async(event)=>{if(event?.target?.closest?.('.sound-toggle,.intro-sound'))return;if(audio.paused || audio.muted){try{audio.muted=false;audio.volume=0.58;await audio.play();setSoundOn(true)}catch(error){console.warn('Audio needs another user interaction.',error)}}};window.addEventListener('pointerdown',unlock);window.addEventListener('keydown',unlock);const onPause=()=>setSoundOn(false);const onPlay=()=>setSoundOn(!audio.muted);audio.addEventListener('pause',onPause);audio.addEventListener('play',onPlay);return()=>{alive=false;window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);audio.removeEventListener('pause',onPause);audio.removeEventListener('play',onPlay)}},[]);
- useEffect(()=>{const key=e=>{if(e.key==='Escape'){setPanel('');setIdentityWarning(false)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
+ 
+useEffect(() => {
+  const audio = musicRef.current;
+  if (!audio) return;
+
+  let alive = true;
+  audio.loop = true;
+  audio.volume = 0.58;
+
+  const startMusic = async () => {
+    try {
+      audio.muted = false;
+      await audio.play();
+      if (alive) setSoundOn(true);
+    } catch {
+      try {
+        audio.muted = true;
+        await audio.play();
+      } catch {
+        // Browser may block autoplay entirely.
+      }
+      if (alive) setSoundOn(false);
+    }
+  };
+
+  const unlock = async (event) => {
+    if (event?.target?.closest?.('.sound-toggle, .intro-sound')) return;
+
+    if (audio.paused || audio.muted) {
+      try {
+        audio.muted = false;
+        audio.volume = 0.58;
+        await audio.play();
+        if (alive) setSoundOn(true);
+      } catch (error) {
+        console.warn('Audio playback blocked:', error);
+      }
+    }
+  };
+
+  const onPause = () => {
+    if (alive) setSoundOn(false);
+  };
+
+  const onPlay = () => {
+    if (alive) setSoundOn(!audio.muted);
+  };
+
+  startMusic();
+  window.addEventListener('pointerdown', unlock);
+  window.addEventListener('keydown', unlock);
+  audio.addEventListener('pause', onPause);
+  audio.addEventListener('play', onPlay);
+
+  return () => {
+    alive = false;
+    window.removeEventListener('pointerdown', unlock);
+    window.removeEventListener('keydown', unlock);
+    audio.removeEventListener('pause', onPause);
+    audio.removeEventListener('play', onPlay);
+  };
+}, []);
+
+useEffect(() => {
+  const key = (e) => {
+    if (e.key === 'Escape') {
+      setPanel('');
+      setIdentityWarning(false);
+    }
+  };
+
+  window.addEventListener('keydown', key);
+  return () => window.removeEventListener('keydown', key);
+}, []);
+
  const shown=useMemo(()=>projects.filter(p=>(filter==='All'||(filter==='Browser'?p.title==='SKY AI':p.type.includes(filter.toUpperCase())))&&(`${p.title} ${p.desc} ${p.stack.join(' ')}`).toLowerCase().includes(query.toLowerCase())),[filter,query]);
  const copyEmail=async()=>{try{await navigator.clipboard.writeText(links.email);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{location.href=`mailto:${links.email}`}};
  const launch=(p)=>{setPanel('');setMobileMenu(false);const target=document.getElementById(`section-${p}`);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})};
